@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camtropic: você faz a visita, o Camtropic faz o relatório</title>
+  <meta name="description" content="App de campo para agrônomos, consultores, RTVs e pesquisa: visita registrada sem sinal e relatório em PDF pronto ainda na propriedade.">
+  <meta name="theme-color" content="#04110F">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@200..800&family=Source+Serif+4:ital@1&display=swap">
+  <link rel="stylesheet" href="cinema.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="abertura.js" defer></script>
+  <script src="cinema.js" defer></script>
+  <script src="assets/entrar.js" defer></script>
+  <link rel="stylesheet" href="assets/mocks.css">
+</head>
+<body>
+  <div class="faixa-proposta" role="note"><span class="so-pc">Opção B, versão cinematográfica ·&nbsp;</span><span class="culturas" role="group" aria-label="Escolha a lavoura"><button type="button" data-cultura="soja" aria-pressed="true">Soja</button><button type="button" data-cultura="algodao" aria-pressed="false">Algodão</button></span>&nbsp;·&nbsp;<a href="../padrao/">Ver a versão clássica</a></div>
+  <div id="progresso" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <header class="topo" id="topo">
+    <a class="marca" href="#abre"><img src="assets/camtropic-simbolo-256.png" alt="" width="32" height="32"> Camtropic</a>
+    <nav aria-label="Principal">
+      <a href="#visita">Como é</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#preco">Preço</a>
+      <a class="topo-cta botao" href="#entrar">Testar grátis</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Abertura: lavoura anual (soja, milho ou algodão) e o relatório se montando -->
+    <section id="abre" class="abre heroi" aria-labelledby="abre-h">
+      <div class="palco" id="palco">
+        <canvas id="lavoura" aria-hidden="true"></canvas>
+        <div class="ceu-dia" id="ceu-dia" aria-hidden="true"></div>
+        <div id="coletas" aria-hidden="true"></div>
+
+        <div class="sem-sinal" id="sem-sinal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 20h2v-3H2zM7 20h2v-6H7zM12 20h2V10h-2zM17 20h2V5h-2z"/><path class="risco" d="M3 4l18 17"/></svg>
+          <span>Sem sinal · salvando no celular</span>
+        </div>
+
+        <figure class="folha-voo" id="folha" aria-hidden="true">
+          <div class="fv-topo"><i class="fv-logo">SUA<br>LOGO</i><div><b>Relatório de visita nº 0042</b><span id="fv-local">Fazenda Boa Vista · Soja</span></div></div>
+          <ol class="fv-linhas" id="fv-linhas"></ol>
+          <div class="fv-carimbo" id="carimbo">PRONTO</div>
+        </figure>
+
+        <div class="zap" id="zap" aria-hidden="true">
+          <div class="zap-bolha"><b>Relatório nº 0042.pdf</b><span>3 páginas · enviado ao produtor</span><i>✓✓</i></div>
+        </div>
+
+        <div class="abre-texto" id="abre-texto">
+          <p class="selo"><span class="ponto-vivo"></span>Grátis por 6 meses · sem cartão</p>
+          <h1 id="abre-h">Você faz a visita.<br><em>O Camtropic faz o relatório.</em></h1>
+          <p class="abre-sub">Fale, fotografe e avalie no talhão, até sem sinal. O PDF com a sua marca chega no WhatsApp do produtor.</p>
+          <div class="abre-cta"><a class="botao botao-luz" href="#entrar">Quero testar grátis</a><a class="botao-fantasma" href="#visita">Ver como funciona</a></div>
+        </div>
+        <p class="dica" id="dica" aria-hidden="true"><span></span>role</p>
+      </div>
+    </section>
+
+    <!-- 1b. Confiança e antes/depois -->
+    <section class="confia" aria-label="Por que confiar">
+      <ul><li>Feito por agrônomos</li><li>Cada ponto em até 15 segundos</li><li>Preço aberto, sem vendedor</li></ul>
+    </section>
+    <section class="secao antes-depois" aria-labelledby="ad-h">
+      <h2 id="ad-h">O seu dia, antes e depois</h2>
+      <div class="ad">
+        <div class="ad-c ad-antes"><p class="ad-rot">Hoje</p><ul><li>Caderneta no campo</li><li>Fotos perdidas no WhatsApp</li><li>Relatório no Word à noite</li></ul></div>
+        <div class="ad-c ad-depois"><p class="ad-rot">Com o Camtropic</p><ul><li>Toque, foto e voz, sem sinal</li><li>Tudo ligado ao talhão</li><li>PDF pronto na porteira</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2. Uma visita, do começo ao fim (cena fixa) -->
+    <section id="visita" class="visita" aria-labelledby="visita-h">
+      <div class="visita-pino">
+        <div class="visita-texto">
+          <p class="rotulo">Uma visita, do começo ao fim</p>
+          <h2 id="visita-h" class="sr">Como funciona uma visita</h2>
+          <ol class="passos" id="passos">
+            <li class="on"><b>1</b><div><h3>Grave no meio da lavoura</h3><p>Foto, áudio, avaliação e ponto com GPS. Sem sinal, fica tudo salvo no celular.</p></div></li>
+            <li><b>2</b><div><h3>Os pontos viram mapa</h3><p>Cada avaliação acende no talhão. Você vê onde está o problema antes de sair.</p></div></li>
+            <li><b>3</b><div><h3>O relatório se monta sozinho</h3><p>Você revisa, aprova a recomendação e emite. Numerado, com QR e a sua marca.</p></div></li>
+            <li><b>4</b><div><h3>O produtor responde</h3><p>Recebe no WhatsApp e marca “feito”, “não deu” ou “adiar”. Você sabe o que foi aplicado.</p></div></li>
+          </ol>
+        </div>
+        <div class="celular" aria-hidden="true">
+          <div class="cel-tela">
+            <!-- tela 1 -->
+            <div class="tela t1 on">
+              <div class="t-barra"><span>Visita · Boa Vista</span><i class="t-sinal">sem sinal</i></div>
+              <div class="t-grav"><span class="t-rec">● Gravando</span><b id="cron">0:00</b><div class="onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="t-grade"><span>📷 Foto</span><span>🎙 Áudio</span><span>✎ Avaliação</span><span>📍 Ponto GPS</span></div>
+              <p class="t-salvo">✓ 14 pontos salvos no celular</p>
+            </div>
+            <!-- tela 2 -->
+            <div class="tela t2">
+              <div class="t-barra"><span>Mapa · Talhão 3</span><i class="t-sinal">sem sinal</i></div>
+              <svg class="t-mapa" viewBox="0 0 200 220">
+                <path class="talhao" d="M20 30 L175 14 L188 170 L110 206 L12 184 Z"/>
+                <g id="pontos-mapa"></g>
+              </svg>
+              <div class="t-legenda"><span><i class="lg-a"></i>Ação</span><span><i class="lg-m"></i>Atenção</span><span><i class="lg-b"></i>Sob controle</span></div>
+            </div>
+            <!-- tela 3 -->
+            <div class="tela t3">
+              <div class="t-barra"><span>Relatório nº 0042</span><i class="t-ok">emitido</i></div>
+              <div class="t-pdf">
+                <div class="tp-topo"><i>SUA<br>LOGO</i><b>Visita técnica<br><small>Boa Vista · Talhão 3</small></b></div>
+                <div class="tp-l"><span>Bicho-mineiro</span><b>18 %</b><em class="a">Atenção</em></div>
+                <div class="tp-l"><span>Broca-do-café</span><b>2,1 %</b><em class="b">Abaixo</em></div>
+                <div class="tp-l"><span>Ferrugem</span><b>6 %</b><em class="a">Atenção</em></div>
+                <div class="tp-rec">Reavaliar em 15 dias. Atenção à face de cima.</div>
+                <div class="tp-pe"><span class="qr"></span><small>Código 7F3A-21C9<br>Confira pelo QR</small></div>
+              </div>
+            </div>
+            <!-- tela 4 -->
+            <div class="tela t4">
+              <div class="t-barra zapbar"><span>Sr. Antônio · Boa Vista</span></div>
+              <div class="chat">
+                <div class="msg eu"><b>📄 Relatório nº 0042.pdf</b><small>3 páginas</small><i>✓✓</i></div>
+                <div class="msg eu">Recomendação: reavaliar em 15 dias, atenção à face de cima.<i>✓✓</i></div>
+                <div class="msg ele">Combinado. Já marquei aqui 👍</div>
+                <div class="resp"><span class="r-feito">✓ Feito</span><span>Não deu</span><span>Adiar</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="trilho" aria-hidden="true"><i id="trilho"></i></div>
+      </div>
+    </section>
+
+    <!-- 3. Manifesto -->
+    <section class="manifesto" aria-label="Por que existe">
+      <p id="manifesto">Você não estudou agronomia para passar a noite no Word. O Camtropic fecha o relatório na lavoura, mesmo sem sinal, e devolve a sua noite.</p>
+    </section>
+
+    <!-- 4. Números -->
+    <section class="numeros" aria-label="Em números">
+      <ul>
+        <li><b><span data-conta="15">15</span> s</b><span>por ponto registrado</span></li>
+        <li><b><span data-conta="4000">4.000</span>+</b><span>produtos do Agrofit, sem internet</span></li>
+        <li><b><span data-conta="5">5</span></b><span>testes de médias: Tukey, Scott-Knott, Duncan, Dunnett e LSD</span></li>
+        <li><b>R$ 0</b><span>de implantação, em qualquer plano</span></li>
+      </ul>
+    </section>
+
+    <!-- 5. Destaques -->
+    <section id="destaques" class="secao" aria-labelledby="dest-h">
+      <h2 id="dest-h">O que faz diferença no campo</h2>
+      <div class="cartoes">
+        <article class="cartao"><div class="mk mk-verde" role="img" aria-label="Nota de voz gravada sem sinal e transcrita no relatório."><div class="mk-pilha"><div class="mk-audio"><span class="mk-mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></span><span class="mk-onda"><i style="--h:66;--d:0"></i><i style="--h:44;--d:1"></i><i style="--h:75;--d:2"></i><i style="--h:31;--d:3"></i><i style="--h:34;--d:4"></i><i style="--h:93;--d:5"></i><i style="--h:37;--d:6"></i><i style="--h:71;--d:7"></i><i style="--h:99;--d:8"></i><i style="--h:32;--d:9"></i><i style="--h:89;--d:10"></i><i style="--h:52;--d:11"></i><i style="--h:29;--d:12"></i><i style="--h:36;--d:13"></i><i style="--h:80;--d:14"></i><i style="--h:78;--d:15"></i><i style="--h:33;--d:16"></i><i style="--h:55;--d:17"></i><i style="--h:36;--d:18"></i><i style="--h:95;--d:19"></i><i style="--h:79;--d:20"></i><i style="--h:32;--d:21"></i></span><span class="mk-tempo">0:17</span></div><div class="mk-seta">↓</div><div class="mk-cartao mk-transcrito"><span class="mk-rot">✓ Transcrito quando pegou rede</span><p>Talhão 3 com <mark>bicho-mineiro em 18 %</mark> das folhas. Recomendo aplicação nos próximos 7 dias e nova avaliação em 15.</p></div></div></div><h3>Fala, ele escreve</h3><p>Áudio gravado sem sinal vira texto no relatório quando o celular pega rede.</p></article>
+        <article class="cartao"><div class="mk mk-areia" role="img" aria-label="Relatório numerado, com QR de conferência."><div class="mk-doc"><div class="mk-doc-topo"><i class="mk-logo">SUA<br>LOGO</i><div><b>Relatório técnico nº 0042</b><span>Fazenda Boa Vista · Talhão 3</span></div></div><div class="mk-linha" style="width:92%"></div><div class="mk-linha" style="width:78%"></div><div class="mk-linha" style="width:85%"></div><div class="mk-linha" style="width:60%"></div><div class="mk-doc-pe"><span class="mk-qr"><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i><i></i><i class="v"></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i class="v"></i><i class="v"></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i></span><div><small>Código de conferência</small><b>7F3A·21C9</b><small>Emitido em 28/11 · não muda mais</small></div></div></div></div><h3>Relatório com valor de documento</h3><p>Numerado, com QR de conferência. Depois de emitido, não muda.</p></article>
+        <article class="cartao"><div class="mk mk-verde" role="img" aria-label="Croqui sorteado de um ensaio e teste de médias de Tukey."><div class="mk-ensaio"><div class="mk-croqui"><i class="t1">T1</i><i class="t5">T5</i><i class="t3">T3</i><i class="t4">T4</i><i class="t2">T2</i><i class="t1">T1</i><i class="t2">T2</i><i class="t5">T5</i><i class="t4">T4</i><i class="t3">T3</i><i class="t2">T2</i><i class="t4">T4</i><i class="t1">T1</i><i class="t5">T5</i><i class="t3">T3</i><i class="t4">T4</i><i class="t5">T5</i><i class="t3">T3</i><i class="t1">T1</i><i class="t2">T2</i><span class="mk-croqui-leg">Croqui sorteado · 4 blocos</span></div><div class="mk-cartao"><span class="mk-rot">Tukey 5 %</span><table class="mk-tabela"><thead><tr><th>Trat.</th><th>sc/ha</th><th></th></tr></thead><tbody><tr><td>T3</td><td>62,4</td><td>a</td></tr><tr><td>T1</td><td>58,1</td><td>a</td></tr><tr><td>T5</td><td>55,0</td><td>ab</td></tr><tr><td>T2</td><td>49,7</td><td>b</td></tr><tr><td>T4</td><td>41,2</td><td>c</td></tr></tbody></table><p class="mk-cv">CV 6,8 % · conferido contra o R</p></div></div></div><h3>Ensaio do seu jeito, analisado no celular</h3><p>Você define delineamento e tratamentos. O app sorteia o croqui e roda ANOVA, Tukey e Scott-Knott, conferidos contra o R.</p></article>
+        <article class="cartao"><div class="mk mk-areia" role="img" aria-label="Mapa do talhão com os focos coloridos pela severidade."><div class="mk-mapa"><svg viewBox="0 0 320 240" aria-hidden="true"><defs><radialGradient id="mkq"><stop offset="0" stop-color="#C8322F" stop-opacity=".75"/><stop offset="1" stop-color="#C8322F" stop-opacity="0"/></radialGradient><radialGradient id="mkm"><stop offset="0" stop-color="#E0A526" stop-opacity=".7"/><stop offset="1" stop-color="#E0A526" stop-opacity="0"/></radialGradient><pattern id="mkr" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="10" height="10" fill="#CFE2C8"/><rect width="10" height="4" fill="#B7D3AE"/></pattern><clipPath id="mkc"><path d="M40 40 L270 22 L300 170 L180 220 L30 190 Z"/></clipPath></defs><path d="M40 40 L270 22 L300 170 L180 220 L30 190 Z" fill="url(#mkr)" stroke="#2F6F4E" stroke-width="2.5" stroke-dasharray="7 5"/><g clip-path="url(#mkc)"><circle cx="95" cy="85" r="55" fill="url(#mkq)"/><circle cx="230" cy="150" r="48" fill="url(#mkm)"/><circle cx="170" cy="70" r="36" fill="url(#mkm)"/></g><g stroke="#FFFFFF" stroke-width="2"><circle class="mk-foco" cx="95" cy="85" r="7" fill="#C8322F"/><circle cx="120" cy="110" r="6" fill="#C8322F"/><circle cx="170" cy="70" r="6" fill="#E0A526"/><circle class="mk-foco" cx="230" cy="150" r="7" fill="#E0A526"/><circle cx="210" cy="175" r="6" fill="#E0A526"/><circle cx="80" cy="160" r="6" fill="#2F6F4E"/><circle cx="140" cy="180" r="6" fill="#2F6F4E"/><circle cx="250" cy="60" r="6" fill="#2F6F4E"/><circle cx="265" cy="120" r="6" fill="#2F6F4E"/><circle cx="60" cy="120" r="6" fill="#C8322F"/></g></svg><div class="mk-mapa-vis"><b>Talhão 3</b><span>Visita de hoje × 12/11</span></div><div class="mk-mapa-leg"><span><i style="background:#C8322F"></i>Ação</span><span><i style="background:#E0A526"></i>Atenção</span><span><i style="background:#2F6F4E"></i>Sob controle</span></div></div></div><h3>Mapa de severidade</h3><p>Cada ponto vira mapa do talhão, com a evolução desde a última visita.</p></article>
+      </div>
+      <ul class="extras">
+        <li><b>Agrofit no bolso</b><span>Mais de 4 mil produtos, com bula oficial, sem internet.</span></li>
+        <li><b>Praga pela foto</b><span>A IA sugere o que pode ser; você confirma.</span></li>
+        <li><b>Calagem com fonte</b><span>CFSEMG e IAC, com a memória de cálculo.</span></li>
+        <li><b>Assistente por voz</b><span>“Marca visita na Boa Vista quinta”: ele cria, você aprova.</span></li>
+      </ul>
+      <div class="faixa-rola" aria-label="Também no app">
+        <div class="fr-trilho" id="faixa"></div>
+      </div>
+    </section>
+
+    <!-- 6. Para cada um -->
+    <section id="para-quem" class="secao" aria-labelledby="pq-h">
+      <h2 id="pq-h">Não é só para consultor</h2>
+      <div class="pq">
+        <article class="pq-c"><p class="pq-rot">Comercial e RTV</p><h3>Visita comprovada, despesa sem planilha</h3><ul><li>Cada visita com hora e GPS, que o gerente vê no portal</li><li>Despesa com a foto da nota</li><li>RDV do mês pronto</li><li>Agenda e diário por voz</li></ul></article>
+        <article class="pq-c"><p class="pq-rot">Pesquisa e ensaios</p><h3>Do croqui à análise, no celular</h3><ul><li>DIC, DBC, fatorial e parcela subdividida</li><li>Croqui sorteado</li><li>ANOVA com Tukey, Scott-Knott, Duncan, Dunnett e LSD</li><li>Excel com os dados brutos</li></ul></article>
+        <article class="pq-c pq-escuro"><p class="pq-rot">Gestor de equipe</p><h3>A equipe inteira num lugar só</h3><ul><li>Portal com visitas, mapas e relatórios da equipe</li><li>Despesas conferidas com comprovante</li><li>Papéis, auditoria e dados que ficam com a empresa</li><li>Relatórios com a marca da empresa</li></ul><a class="botao botao-luz" href="#entrar" data-perfil="Gestor de equipe (piloto)">Quero um piloto com a equipe</a></article>
+      </div>
+    </section>
+
+    <!-- 7. Quem usa -->
+    <section class="secao secao-escura" aria-labelledby="quem-h">
+      <h2 id="quem-h">Quem usa</h2>
+      <p class="aviso-exemplo">Depoimentos de exemplo, para trocar pelos reais.</p>
+      <div class="depos">
+        <figure><blockquote>“Antes eu fechava relatório à noite. Agora mostro o relatório pro produtor ainda na fazenda.”</blockquote><figcaption><b>Rafael M.</b> Consultor de café · Patrocínio (MG)</figcaption></figure>
+        <figure><blockquote>“A despesa já sai com a foto da nota. O RDV do mês ficou pronto em cinco minutos.”</blockquote><figcaption><b>Juliana S.</b> RTV de revenda · Patos de Minas (MG)</figcaption></figure>
+        <figure><blockquote>“Saí do ensaio com o Tukey pronto, sem passar a planilha a limpo.”</blockquote><figcaption><b>Prof. André L.</b> Pesquisa em soja · Rio Verde (GO)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 7. Preço -->
+    <section id="preco" class="secao" aria-labelledby="preco-h">
+      <h2 id="preco-h">Preço aberto. Sem proposta, sem vendedor.</h2>
+      <p class="beta-linha"><span class="ponto-vivo"></span><b>6 meses grátis.</b> Usou nesse tempo? Ganha mais 6. Sem cartão, nada é cobrado sozinho.</p>
+      <div class="planos">
+        <article class="plano">
+          <h3>Individual</h3>
+          <p class="valor"><b>R$ 100</b> por mês</p>
+          <p class="plano-sub">Menos que uma noite por semana no Word. Ou R$ 1.000 por ano.</p>
+          <ul><li>Visitas, avaliações e mapas</li><li>Ensaios com estatística</li><li>Relatório com marca e QR</li><li>Agrofit, calagem e regulagem</li><li>Despesas e RDV do mês</li><li>Áudio em texto e assistente de IA</li></ul>
+          <a class="botao botao-luz" href="#entrar" data-perfil="Consultor ou agrônomo">Testar grátis por 6 meses</a>
+        </article>
+        <article class="plano plano-escuro">
+          <h3>Equipes</h3>
+          <p class="valor"><b>R$ 80</b> a R$ 100 por login</p>
+          <p class="plano-sub">Revendas, consultorias e pesquisa. Tudo do Individual, mais:</p>
+          <ul><li>Portal do gestor com a equipe</li><li>Despesas conferidas com comprovante</li><li>Agenda para a equipe</li><li>Marca da empresa nos relatórios</li><li>Dados que ficam com a empresa</li><li>Quem só usa o portal não paga</li></ul>
+          <table class="faixas-tab"><thead><tr><th>Pessoas no campo</th><th>Por login</th></tr></thead><tbody><tr><td>1 a 4</td><td>R$ 100</td></tr><tr><td>5 a 9</td><td>R$ 90</td></tr><tr><td>10 a 20</td><td>R$ 85</td></tr><tr><td>21 ou mais</td><td>R$ 80</td></tr></tbody></table>
+          <a class="botao botao-luz" href="#entrar" data-perfil="Gestor de equipe (piloto)">Quero um piloto com a equipe</a>
+        </article>
+      </div>
+      <ul class="selos"><li>Sem taxa de implantação</li><li>Sem fidelidade</li><li>Exporta tudo em PDF e Excel</li></ul>
+      <p class="nota-preco">Mudança de preço é avisada com 30 dias.</p>
+    </section>
+
+    <!-- 8. Formulário -->
+    <section id="entrar" class="contato" aria-labelledby="entrar-h">
+      <div class="contato-caixa">
+        <h2 id="entrar-h">Quero testar grátis</h2>
+        <p>Três respostas e pronto. Ninguém vai te ligar.</p>
+        <form class="form-entrar" id="form-entrar" novalidate>
+          <label>Seu nome<input name="nome" autocomplete="name" required><span class="campo-erro" hidden>Falta o seu nome</span></label>
+          <label>Seu WhatsApp (com DDD)<input name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(34) 99999-9999" required><span class="campo-erro" hidden>Falta o seu WhatsApp</span></label>
+          <fieldset>
+            <legend>O que você faz no campo</legend>
+            <div class="opcoes">
+              <label><input type="radio" name="perfil" value="Consultor ou agrônomo" required> Consultor ou agrônomo</label>
+              <label><input type="radio" name="perfil" value="Comercial / RTV"> Comercial / RTV</label>
+              <label><input type="radio" name="perfil" value="Pesquisa e ensaios"> Pesquisa e ensaios</label>
+              <label><input type="radio" name="perfil" value="Gestor de equipe (piloto)"> Tenho uma equipe</label>
+              <label><input type="radio" name="perfil" value="Outro"> Outro</label>
+            </div>
+            <span class="campo-erro" hidden>Escolha uma opção</span>
+          </fieldset>
+          <div class="campos-equipe" id="campos-equipe" hidden>
+            <label>Empresa<input name="empresa" autocomplete="organization"></label>
+            <label>Pessoas no campo<input name="tamanho" inputmode="numeric" placeholder="Ex.: 18"></label>
+          </div>
+          <button class="botao botao-luz largo" id="botao-enviar" type="submit">Quero testar grátis</button>
+          <p class="form-nota">Você recebe no WhatsApp o link para instalar. Sem ligação, sem cartão. <a href="https://camtropic.com.br/privacidade.html">Privacidade</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9. Perguntas -->
+    <section class="secao faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Perguntas</h2>
+      <details><summary>Funciona mesmo sem internet?</summary><p>Sim. Tudo grava no celular e envia quando o sinal volta.</p></details>
+      <details><summary>Serve para a minha cultura?</summary><p>Serve para qualquer uma: café, soja, milho, citros, hortaliças. Você monta os modelos de avaliação do seu jeito.</p></details>
+      <details><summary>Emite receituário ou ART?</summary><p>Não. O relatório registra a visita e a recomendação do profissional.</p></details>
+      <details><summary>A IA decide sozinha?</summary><p>Não. Ela sugere; só entra no relatório o que você aprovar.</p></details>
+      <details><summary>Onde ficam os meus dados?</summary><p>No seu celular e em servidor em São Paulo. Não vendemos dados. <a href="https://camtropic.com.br/privacidade.html">Privacidade</a>.</p></details>
+      <details><summary>É beta. Posso perder dados?</summary><p>Tudo fica no celular e no servidor, e você exporta em PDF e Excel quando quiser.</p></details>
+      <details><summary>Como cancelo?</summary><p>Quando quiser, sem multa. Você continua acessando e exportando o que registrou.</p></details>
+    </section>
+  </main>
+
+  <a class="cta-fixo" id="cta-fixo" href="#entrar" hidden>Quero testar grátis</a>
+
+  <footer class="rodape">
+    <nav><a href="https://camtropic.com.br/privacidade.html">Privacidade</a><a href="https://camtropic.com.br/termos.html">Termos</a><a href="https://camtropic.com.br/suporte.html">Suporte</a><a href="https://app.camtropic.com.br/">Portal</a></nav>
+    <p>CAMTROPIC TECNOLOGIA LTDA · CNPJ 69.485.028/0001-62 · Patos de Minas (MG) · <a href="mailto:contato@camtropic.com.br">contato@camtropic.com.br</a></p>
+  </footer>
+</body>
+</html>

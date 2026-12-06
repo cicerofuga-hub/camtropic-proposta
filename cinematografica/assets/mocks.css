@@ -1,0 +1,66 @@
+/* Ilustrações das funções (no lugar dos prints recortados). Desenhadas em HTML: nítidas em qualquer tela. */
+.mk { position: relative; width: 100%; aspect-ratio: 720 / 560; border-radius: 16px; overflow: hidden; display: grid; place-items: center; padding: 6% 7%; box-sizing: border-box; font-size: clamp(.7rem, 1.05vw, .86rem); line-height: 1.35; color: #16211F; text-align: left; }
+.mk * { box-sizing: border-box; }
+.mk-verde { background: radial-gradient(120% 90% at 85% 0%, #DCEBDD 0%, #E7EFEA 55%, #EEF3EF 100%); }
+.mk-areia { background: radial-gradient(120% 90% at 15% 0%, #F3E7D1 0%, #EEE5D5 60%, #F4EEE3 100%); }
+.mk-pilha { width: 100%; display: grid; gap: .7em; }
+.mk-cartao { background: #FFFFFF; border-radius: 12px; box-shadow: 0 10px 30px rgba(13, 47, 46, .12), 0 0 0 1px rgba(13, 47, 46, .05); padding: .9em 1em; }
+.mk-rot { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; font-size: .82em; color: #2F6F4E; background: rgba(47, 111, 78, .1); border-radius: 999px; padding: .25em .7em; }
+.mk-rot.ambar { color: #7A4B00; background: #FFF1D6; }
+
+/* 1. áudio vira texto */
+.mk-audio { display: flex; align-items: center; gap: .8em; background: #0D2F2E; color: #E6E7E2; border-radius: 999px; padding: .6em 1em .6em .6em; width: max-content; max-width: 100%; box-shadow: 0 10px 26px rgba(13, 47, 46, .25); }
+.mk-mic { width: 2.2em; height: 2.2em; border-radius: 50%; background: #6FAE66; display: grid; place-items: center; flex: none; }
+.mk-mic svg { width: 1.1em; height: 1.1em; fill: #0D2F2E; }
+.mk-onda { display: flex; align-items: center; gap: 3px; height: 1.8em; }
+.mk-onda i { width: 3px; border-radius: 2px; background: #FFC878; height: calc(var(--h) * 1%); animation: mk-onda 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * -.13s); }
+@keyframes mk-onda { 50% { transform: scaleY(.45); } }
+.mk-tempo { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mk-seta { color: #2F6F4E; font-size: 1.3em; padding-left: 1.2em; line-height: 1; }
+.mk-transcrito p { margin: .45em 0 0; font-size: 1.05em; }
+.mk-transcrito p mark { background: #FFF1D6; color: inherit; border-radius: 3px; padding: 0 .15em; }
+
+/* 2. relatório com valor de documento */
+.mk-doc { position: relative; width: 86%; background: #FFFFFF; border-radius: 10px; padding: 1em 1.1em; box-shadow: 0 18px 40px rgba(60, 40, 10, .18), 0 0 0 1px rgba(60, 40, 10, .06); transform: rotate(-1.5deg); }
+.mk-doc-topo { display: flex; gap: .7em; align-items: center; border-bottom: 2px solid #2F6F4E; padding-bottom: .6em; margin-bottom: .6em; }
+.mk-logo { width: 2.4em; height: 2.4em; border-radius: 8px; background: #E7EFEA; color: #2F6F4E; font-size: .62em; font-weight: 800; display: grid; place-items: center; text-align: center; line-height: 1.05; flex: none; }
+.mk-doc-topo b { display: block; font-size: 1.05em; }
+.mk-doc-topo span { font-size: .85em; color: #5A6661; }
+.mk-linha { height: .5em; border-radius: 3px; background: #ECEFED; margin: .45em 0; }
+.mk-doc-pe { display: flex; align-items: center; gap: .8em; margin-top: .8em; padding-top: .7em; border-top: 1px dashed #D5DBD8; }
+.mk-qr { width: 3.6em; height: 3.6em; flex: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.mk-qr i { background: #0D2F2E; border-radius: 1px; }
+.mk-qr i.v { background: transparent; }
+.mk-doc-pe small { display: block; color: #5A6661; font-size: .82em; }
+.mk-doc-pe b { font-variant-numeric: tabular-nums; }
+.mk-selo { position: absolute; right: -6%; top: 22%; transform: rotate(8deg); background: #FFFFFF; border: 2px solid #1C5DB8; color: #1C5DB8; border-radius: 10px; padding: .35em .7em; font-weight: 800; font-size: .85em; box-shadow: 0 8px 20px rgba(28, 93, 184, .2); }
+.mk-selo span { display: block; font-weight: 600; font-size: .85em; }
+
+/* 3. ensaio: croqui sorteado + teste de médias */
+.mk-ensaio { display: grid; grid-template-columns: 42% 1fr; gap: .9em; width: 100%; align-items: center; }
+.mk-croqui { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: #FFFFFF; padding: .5em; border-radius: 10px; box-shadow: 0 10px 26px rgba(13, 47, 46, .12); }
+.mk-croqui i { aspect-ratio: 1; border-radius: 3px; display: grid; place-items: center; font-style: normal; font-size: .72em; font-weight: 800; color: rgba(255, 255, 255, .92); }
+.mk-croqui .t1 { background: #2F6F4E; } .mk-croqui .t2 { background: #6FAE66; } .mk-croqui .t3 { background: #0D2F2E; } .mk-croqui .t4 { background: #C98B4A; } .mk-croqui .t5 { background: #8FB9A8; }
+.mk-croqui-leg { grid-column: 1 / -1; font-size: .72em; color: #5A6661; text-align: center; padding-top: .3em; }
+.mk-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 0 !important; font-size: 1em; }
+.mk-tabela th { font-size: .78em; text-transform: uppercase; letter-spacing: .06em; color: #5A6661; text-align: left; font-weight: 700; padding: 0 0 .35em; border: 0; background: none; }
+.mk-tabela td { padding: .32em 0; border-top: 1px solid #ECEFED; border-bottom: 0; background: none; }
+.mk-tabela td:nth-child(2) { text-align: right; padding-right: .7em; }
+.mk-tabela td:last-child { font-weight: 800; color: #2F6F4E; width: 2.2em; }
+.mk-tabela th:nth-child(2) { text-align: right; padding-right: .7em; }
+.mk-cv { margin: .5em 0 0; font-size: .82em; color: #5A6661; }
+
+/* 4. mapa de severidade */
+.mk-mapa { position: relative; width: 100%; height: 100%; }
+.mk-mapa svg { width: 100%; height: 100%; display: block; }
+.mk-mapa-leg { position: absolute; left: 0; bottom: 0; display: flex; gap: .4em; flex-wrap: wrap; }
+.mk-mapa-leg span { background: rgba(255, 255, 255, .9); border-radius: 999px; padding: .2em .6em; font-size: .78em; font-weight: 700; display: inline-flex; align-items: center; gap: .35em; }
+.mk-mapa-leg i { width: .7em; height: .7em; border-radius: 50%; display: inline-block; }
+.mk-mapa-vis { position: absolute; right: 0; top: 0; background: #FFFFFF; border-radius: 10px; padding: .45em .7em; font-size: .8em; box-shadow: 0 8px 20px rgba(60, 40, 10, .12); }
+.mk-mapa-vis b { display: block; font-size: 1.05em; }
+.mk-mapa-vis span { color: #5A6661; }
+.mk-foco { animation: mk-foco 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes mk-foco { 50% { transform: scale(1.25); opacity: .7; } }
+
+@media (prefers-reduced-motion: reduce) { .mk-onda i, .mk-foco { animation: none; } }
+.diferencial-tela.diferencial-mk { padding: 0; aspect-ratio: auto; display: block; background: none; }
